@@ -98,6 +98,11 @@
         book_msg_validation: "Preencha corretamente nome, e-mail válido, telefone, data e um horário disponível.",
         book_msg_error: "Não foi possível concluir o envio automático agora. Você pode enviar os dados preenchidos por e-mail ou WhatsApp abaixo:",
         book_msg_unconfigured: "A integração automática do agendamento ainda está em configuração. Por enquanto, envie seu pedido com os dados já preenchidos por e-mail ou WhatsApp:",
+        book_email_warn_prefix: "Obs. e-mail: ",
+        book_reason_cache_lock: "(Bloqueio temporário de 30s após envio anterior)",
+        book_reason_calendar_conflict: "(Conflito com evento existente na agenda)",
+        book_detail_label: "Detalhe",
+        book_error_label: "Erro",
         book_btn_mailto: "Enviar por E-mail",
         book_btn_whatsapp: "Enviar pelo WhatsApp",
         book_mail_subject: "Agendamento BPGPlanTech",
@@ -194,6 +199,11 @@
         book_msg_validation: "Please fill in your name, valid email, phone, date, and an available time slot.",
         book_msg_error: "We could not complete the automatic submission right now. Send your details by email or WhatsApp below:",
         book_msg_unconfigured: "Automatic booking integration is still being configured. For now, send your pre-filled request by email or WhatsApp:",
+        book_email_warn_prefix: "Email note: ",
+        book_reason_cache_lock: "(Temporary 30s lock after previous submission)",
+        book_reason_calendar_conflict: "(Conflict with an existing calendar event)",
+        book_detail_label: "Detail",
+        book_error_label: "Error",
         book_btn_mailto: "Send by Email",
         book_btn_whatsapp: "Send via WhatsApp",
         book_mail_subject: "BPGPlanTech Booking",
@@ -290,6 +300,11 @@
         book_msg_validation: "Completa correctamente nombre, correo válido, teléfono, fecha y un horario disponible.",
         book_msg_error: "No fue posible completar el envío automático ahora. Puedes enviar los datos por correo o WhatsApp abajo:",
         book_msg_unconfigured: "La integración automática de la agenda aún está en configuración. Por ahora, envía tu solicitud prellenada por correo o WhatsApp:",
+        book_email_warn_prefix: "Obs. correo: ",
+        book_reason_cache_lock: "(Bloqueo temporal de 30s tras el envío anterior)",
+        book_reason_calendar_conflict: "(Conflicto con un evento existente en la agenda)",
+        book_detail_label: "Detalle",
+        book_error_label: "Error",
         book_btn_mailto: "Enviar por Correo",
         book_btn_whatsapp: "Enviar por WhatsApp",
         book_mail_subject: "Agendamiento BPGPlanTech",
@@ -500,8 +515,27 @@
       ].filter(Boolean).join("\n");
     }
 
-    function renderStatus(type, msgKey, fallbackPayload) {
-      lastStatus = { type, msgKey, fallbackPayload };
+    function formatExtraInfo(extraInfo, dict) {
+      if (!extraInfo) return "";
+      if (extraInfo.kind === "email_warnings") {
+        return dict.book_email_warn_prefix + extraInfo.value.join(" | ");
+      }
+      if (extraInfo.kind === "conflict_reason") {
+        return extraInfo.value === "cache_lock"
+          ? dict.book_reason_cache_lock
+          : dict.book_reason_calendar_conflict;
+      }
+      if (extraInfo.kind === "validation_reason") {
+        return `(${dict.book_detail_label}: ${extraInfo.value})`;
+      }
+      if (extraInfo.kind === "server_detail") {
+        return `(${dict.book_error_label}: ${extraInfo.value})`;
+      }
+      return "";
+    }
+
+    function renderStatus(type, msgKey, fallbackPayload, extraInfo) {
+      lastStatus = { type, msgKey, fallbackPayload, extraInfo: extraInfo || null };
       if (!statusBox) return;
 
       const dict = translations[currentLang];
@@ -511,6 +545,13 @@
       const textEl = document.createElement("div");
       textEl.textContent = dict[msgKey] || "";
       statusBox.appendChild(textEl);
+
+      const extraText = formatExtraInfo(extraInfo, dict);
+      if (extraText) {
+        const extraEl = document.createElement("div");
+        extraEl.textContent = extraText;
+        statusBox.appendChild(extraEl);
+      }
 
       if (fallbackPayload) {
         const actions = document.createElement("div");
@@ -579,7 +620,7 @@
       renderTimeSelect();
 
       if (lastStatus) {
-        renderStatus(lastStatus.type, lastStatus.msgKey, lastStatus.fallbackPayload);
+        renderStatus(lastStatus.type, lastStatus.msgKey, lastStatus.fallbackPayload, lastStatus.extraInfo);
       }
 
       try {
@@ -626,7 +667,6 @@
           date: dateInput ? dateInput.value : "",
           time: timeSelect ? timeSelect.value : "",
           notes: document.getElementById("bpg-notes").value.trim(),
-          hp: document.getElementById("bpg-hp").value.trim(),
           lang: currentLang
         };
 
@@ -666,24 +706,36 @@
             console.error("Resposta inesperada do Apps Script:", rawText.slice(0, 500));
           }
 
-          if (result && result.ok) {
-            renderStatus("success", "book_msg_success", null);
+          if (result && result.ok && result.eventCreated !== false && !result.skipped) {
+            const extraInfo = (result.emailWarnings && result.emailWarnings.length)
+              ? { kind: "email_warnings", value: result.emailWarnings }
+              : null;
+            renderStatus("success", "book_msg_success", null, extraInfo);
             availRequestId += 1;
             lastAvailability = null;
             form.reset();
             if (dateInput) dateInput.min = getBrasiliaTodayString();
             renderTimeSelect();
           } else if (result && result.error === "conflict") {
-            renderStatus("error", "book_msg_conflict", null);
+            const extraInfo = result.reason
+              ? { kind: "conflict_reason", value: result.reason }
+              : null;
+            renderStatus("error", "book_msg_conflict", null, extraInfo);
             fetchAvailability(payload.date);
           } else if (result && result.error === "past") {
             renderStatus("error", "book_msg_past", null);
             fetchAvailability(payload.date);
           } else if (result && result.error === "validation") {
-            renderStatus("error", "book_msg_validation", null);
+            const extraInfo = result.reason
+              ? { kind: "validation_reason", value: result.reason }
+              : null;
+            renderStatus("error", "book_msg_validation", null, extraInfo);
           } else {
             console.error("Retorno do agendamento:", result || rawText.slice(0, 500));
-            renderStatus("error", "book_msg_error", payload);
+            const extraInfo = (result && result.detail)
+              ? { kind: "server_detail", value: result.detail }
+              : null;
+            renderStatus("error", "book_msg_error", payload, extraInfo);
           }
         } catch (err) {
           console.error("Falha na requisição do agendamento:", err);
