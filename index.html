@@ -455,7 +455,7 @@
       font-size: 0.95rem;
       width: 100%;
       color-scheme: dark;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
     }
 
     #bpg-site .bpg-input:focus {
@@ -464,8 +464,32 @@
       box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
     }
 
+    #bpg-site .bpg-input:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
     #bpg-site .bpg-input::placeholder {
       color: #64748B;
+    }
+
+    #bpg-site .bpg-input option:disabled {
+      color: #64748B;
+    }
+
+    #bpg-site .bpg-field-hint {
+      font-size: 0.82rem;
+      color: #94A3B8;
+      min-height: 1.2em;
+    }
+
+    #bpg-site .bpg-field-hint.is-ok,
+    #bpg-site .bpg-field-hint.is-loading {
+      color: #5EEAD4;
+    }
+
+    #bpg-site .bpg-field-hint.is-warning {
+      color: #FDBA74;
     }
 
     #bpg-site textarea.bpg-input {
@@ -803,7 +827,7 @@
               <div class="bpg-field">
                 <label for="bpg-time" data-i18n="book_label_time">Horário (Brasília / GMT-3) *</label>
                 <select id="bpg-time" name="time" class="bpg-input" required>
-                  <option value="" data-i18n="book_opt_time_default">Selecione um horário</option>
+                  <option value="">Selecione um horário</option>
                   <option value="09:00">09:00</option>
                   <option value="10:00">10:00</option>
                   <option value="11:00">11:00</option>
@@ -814,6 +838,7 @@
                   <option value="17:00">17:00</option>
                   <option value="18:00">18:00</option>
                 </select>
+                <small id="bpg-time-hint" class="bpg-field-hint" aria-live="polite"></small>
               </div>
 
               <div class="bpg-field bpg-field-full">
@@ -867,10 +892,13 @@
       const PHONE = "5554992810532";
       const COMPANY_EMAIL = "bpgplantech@gmail.com";
       const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvkJP9JZBJyOl9n1GhKI_dtKT1OEk5g8UO0CXWPrb-TaPv7HecDzdnRYizzN7D6G8K2w/exec";
+      const TIME_SLOTS = ["09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
       const LANG_HTML = { pt: "pt-BR", en: "en", es: "es" };
 
       let currentLang = "pt";
       let lastStatus = null;
+      let lastAvailability = null;
+      let availRequestId = 0;
 
       const translations = {
         pt: {
@@ -939,6 +967,15 @@
           book_label_date: "Data desejada *",
           book_label_time: "Horário (Brasília / GMT-3) *",
           book_opt_time_default: "Selecione um horário",
+          book_opt_time_loading: "Consultando agenda...",
+          book_opt_time_full: "Sem horários disponíveis nesta data",
+          book_slot_busy: "Ocupado",
+          book_slot_past: "Encerrado",
+          book_slots_loading: "Verificando horários disponíveis...",
+          book_slots_available_one: "1 horário disponível para esta data.",
+          book_slots_available_many: "{n} horários disponíveis para esta data.",
+          book_slots_none: "Todos os horários desta data estão ocupados ou encerrados. Escolha outra data.",
+          book_slots_error: "Não foi possível consultar a agenda agora, mas a disponibilidade será checada ao enviar.",
           book_label_notes: "Resumo da necessidade",
           book_ph_notes: "Descreva brevemente o projeto, local ou dúvida...",
           book_note: "Você receberá confirmação no e-mail informado. O atendimento padrão dura 1 hora (online ou presencial em Gramado/Canela).",
@@ -947,7 +984,7 @@
           book_msg_success: "Agendamento registrado! Enviamos uma confirmação e o convite da Google Agenda para o seu e-mail.",
           book_msg_conflict: "Esse horário já está ocupado na nossa agenda. Escolha outra data ou horário, por favor.",
           book_msg_past: "Escolha uma data e um horário futuros para realizar o agendamento.",
-          book_msg_validation: "Preencha corretamente nome, e-mail válido, telefone, data e horário.",
+          book_msg_validation: "Preencha corretamente nome, e-mail válido, telefone, data e um horário disponível.",
           book_msg_error: "Não foi possível concluir o envio automático agora. Você pode enviar os dados preenchidos por e-mail ou WhatsApp abaixo:",
           book_msg_unconfigured: "A integração automática do agendamento ainda está em configuração. Por enquanto, envie seu pedido com os dados já preenchidos por e-mail ou WhatsApp:",
           book_btn_mailto: "Enviar por E-mail",
@@ -1026,6 +1063,15 @@
           book_label_date: "Preferred date *",
           book_label_time: "Time (Brasília / GMT-3) *",
           book_opt_time_default: "Select a time",
+          book_opt_time_loading: "Checking calendar...",
+          book_opt_time_full: "No available times on this date",
+          book_slot_busy: "Booked",
+          book_slot_past: "Past",
+          book_slots_loading: "Checking available times...",
+          book_slots_available_one: "1 time slot available for this date.",
+          book_slots_available_many: "{n} time slots available for this date.",
+          book_slots_none: "All time slots for this date are booked or past. Please choose another date.",
+          book_slots_error: "Could not check the calendar right now, but availability will be verified on submit.",
           book_label_notes: "Brief summary",
           book_ph_notes: "Briefly describe your project, location, or question...",
           book_note: "You will receive confirmation at the email address provided. Standard sessions last 1 hour (online or on-site in Gramado/Canela).",
@@ -1034,7 +1080,7 @@
           book_msg_success: "Booking registered! We sent a confirmation and Google Calendar invite to your email.",
           book_msg_conflict: "That time slot is already booked on our calendar. Please pick another date or time.",
           book_msg_past: "Please choose a future date and time.",
-          book_msg_validation: "Please fill in your name, valid email, phone, date, and time.",
+          book_msg_validation: "Please fill in your name, valid email, phone, date, and an available time slot.",
           book_msg_error: "We could not complete the automatic submission right now. Send your details by email or WhatsApp below:",
           book_msg_unconfigured: "Automatic booking integration is still being configured. For now, send your pre-filled request by email or WhatsApp:",
           book_btn_mailto: "Send by Email",
@@ -1113,6 +1159,15 @@
           book_label_date: "Fecha deseada *",
           book_label_time: "Horario (Brasilia / GMT-3) *",
           book_opt_time_default: "Selecciona un horario",
+          book_opt_time_loading: "Consultando agenda...",
+          book_opt_time_full: "Sin horarios disponibles en esta fecha",
+          book_slot_busy: "Ocupado",
+          book_slot_past: "Finalizado",
+          book_slots_loading: "Verificando horarios disponibles...",
+          book_slots_available_one: "1 horario disponible para esta fecha.",
+          book_slots_available_many: "{n} horarios disponibles para esta fecha.",
+          book_slots_none: "Todos los horarios de esta fecha están ocupados o finalizados. Elige otra fecha.",
+          book_slots_error: "No se pudo consultar la agenda ahora, pero la disponibilidad se verificará al enviar.",
           book_label_notes: "Resumen de la necesidad",
           book_ph_notes: "Describe brevemente tu proyecto, ubicación o consulta...",
           book_note: "Recibirás confirmación en el correo indicado. La reunión estándar dura 1 hora (online o presencial en Gramado/Canela).",
@@ -1121,7 +1176,7 @@
           book_msg_success: "¡Solicitud registrada! Enviamos la confirmación y la invitación de Google Calendar a tu correo.",
           book_msg_conflict: "Ese horario ya está ocupado en nuestra agenda. Elige otra fecha u horario, por favor.",
           book_msg_past: "Elige una fecha y un horario futuros.",
-          book_msg_validation: "Completa correctamente nombre, correo válido, teléfono, fecha y horario.",
+          book_msg_validation: "Completa correctamente nombre, correo válido, teléfono, fecha y un horario disponible.",
           book_msg_error: "No fue posible completar el envío automático ahora. Puedes enviar los datos por correo o WhatsApp abajo:",
           book_msg_unconfigured: "La integración automática de la agenda aún está en configuración. Por ahora, envía tu solicitud prellenada por correo o WhatsApp:",
           book_btn_mailto: "Enviar por Correo",
@@ -1140,15 +1195,172 @@
       const form = document.getElementById("bpg-booking-form");
       const submitBtn = document.getElementById("bpg-book-submit");
       const dateInput = document.getElementById("bpg-date");
+      const timeSelect = document.getElementById("bpg-time");
+      const timeHint = document.getElementById("bpg-time-hint");
 
-      function getLocalTodayString() {
-        const now = new Date();
-        const pad = (n) => String(n).padStart(2, "0");
-        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      function getBrasiliaTodayString() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (e) {
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        }
+      }
+
+      function isSlotPastBrasilia(dateStr, timeStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+        const slotDate = new Date(`${dateStr}T${timeStr}:00-03:00`);
+        return !isNaN(slotDate.getTime()) && slotDate.getTime() <= Date.now();
       }
 
       if (dateInput) {
-        dateInput.min = getLocalTodayString();
+        dateInput.min = getBrasiliaTodayString();
+      }
+
+      function setTimeHint(text, stateClass) {
+        if (!timeHint) return;
+        timeHint.textContent = text || "";
+        timeHint.className = stateClass ? `bpg-field-hint ${stateClass}` : "bpg-field-hint";
+      }
+
+      function renderTimeSelect() {
+        if (!timeSelect) return;
+        const dict = translations[currentLang];
+        const dateVal = dateInput ? dateInput.value : "";
+        const prevVal = timeSelect.value;
+
+        timeSelect.innerHTML = "";
+
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        timeSelect.appendChild(defaultOpt);
+
+        if (lastAvailability && lastAvailability.status === "loading" && lastAvailability.date === dateVal) {
+          defaultOpt.textContent = dict.book_opt_time_loading;
+          timeSelect.disabled = true;
+          timeSelect.value = "";
+          setTimeHint(dict.book_slots_loading, "is-loading");
+          return;
+        }
+
+        timeSelect.disabled = false;
+        const hasLoaded = Boolean(lastAvailability && lastAvailability.status === "loaded" && lastAvailability.date === dateVal);
+        const hasError = Boolean(lastAvailability && lastAvailability.status === "error" && lastAvailability.date === dateVal);
+
+        let availableCount = 0;
+
+        TIME_SLOTS.forEach((slot) => {
+          const opt = document.createElement("option");
+          opt.value = slot;
+
+          const isPast = dateVal && ((hasLoaded && lastAvailability.past.has(slot)) || isSlotPastBrasilia(dateVal, slot));
+          const isBusy = Boolean(hasLoaded && lastAvailability.busy.has(slot));
+
+          if (isPast) {
+            opt.disabled = true;
+            opt.textContent = `${slot} — ${dict.book_slot_past}`;
+          } else if (isBusy) {
+            opt.disabled = true;
+            opt.textContent = `${slot} — ${dict.book_slot_busy}`;
+          } else {
+            opt.textContent = slot;
+            availableCount += 1;
+          }
+
+          timeSelect.appendChild(opt);
+        });
+
+        defaultOpt.textContent = (dateVal && availableCount === 0)
+          ? dict.book_opt_time_full
+          : dict.book_opt_time_default;
+
+        const canKeepPrev = prevVal && Array.from(timeSelect.options).some((opt) => opt.value === prevVal && !opt.disabled);
+        timeSelect.value = canKeepPrev ? prevVal : "";
+
+        if (!dateVal) {
+          setTimeHint("", "");
+        } else if (hasError) {
+          setTimeHint(dict.book_slots_error, "is-warning");
+        } else if (hasLoaded) {
+          if (availableCount === 0) {
+            setTimeHint(dict.book_slots_none, "is-warning");
+          } else if (availableCount === 1) {
+            setTimeHint(dict.book_slots_available_one, "is-ok");
+          } else {
+            setTimeHint(dict.book_slots_available_many.replace("{n}", String(availableCount)), "is-ok");
+          }
+        } else {
+          setTimeHint("", "");
+        }
+      }
+
+      async function fetchAvailability(dateStr) {
+        const reqId = ++availRequestId;
+
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+          lastAvailability = null;
+          renderTimeSelect();
+          return;
+        }
+
+        if (dateStr < getBrasiliaTodayString()) {
+          lastAvailability = { date: dateStr, busy: new Set(), past: new Set(TIME_SLOTS), status: "loaded" };
+          renderTimeSelect();
+          return;
+        }
+
+        if (!BOOKING_ENDPOINT || BOOKING_ENDPOINT.indexOf("COLE_AQUI") !== -1) {
+          lastAvailability = null;
+          renderTimeSelect();
+          return;
+        }
+
+        lastAvailability = { date: dateStr, busy: new Set(), past: new Set(), status: "loading" };
+        renderTimeSelect();
+
+        try {
+          const url = `${BOOKING_ENDPOINT}?date=${encodeURIComponent(dateStr)}`;
+          const response = await fetch(url, { method: "GET", redirect: "follow" });
+          const rawText = await response.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch (parseErr) {
+            console.error("Resposta inesperada ao consultar horários:", rawText.slice(0, 500));
+          }
+
+          if (reqId !== availRequestId) return;
+
+          if (data && data.ok && Array.isArray(data.busy)) {
+            lastAvailability = {
+              date: dateStr,
+              busy: new Set(data.busy),
+              past: new Set(Array.isArray(data.past) ? data.past : []),
+              status: "loaded"
+            };
+          } else {
+            console.error("Retorno inválido de disponibilidade:", data || rawText.slice(0, 500));
+            lastAvailability = { date: dateStr, busy: new Set(), past: new Set(), status: "error" };
+          }
+        } catch (err) {
+          if (reqId !== availRequestId) return;
+          console.error("Erro ao consultar disponibilidade:", err);
+          lastAvailability = { date: dateStr, busy: new Set(), past: new Set(), status: "error" };
+        }
+
+        renderTimeSelect();
+      }
+
+      if (dateInput) {
+        dateInput.addEventListener("change", () => {
+          fetchAvailability(dateInput.value);
+        });
       }
 
       function getServiceText(code, lang) {
@@ -1253,6 +1465,8 @@
           btn.setAttribute("aria-pressed", String(isActive));
         });
 
+        renderTimeSelect();
+
         if (lastStatus) {
           renderStatus(lastStatus.type, lastStatus.msgKey, lastStatus.fallbackPayload);
         }
@@ -1288,27 +1502,32 @@
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
 
+          const selectedOption = timeSelect && timeSelect.selectedIndex >= 0
+            ? timeSelect.options[timeSelect.selectedIndex]
+            : null;
+
           const payload = {
             name: document.getElementById("bpg-name").value.trim(),
             company: document.getElementById("bpg-company").value.trim(),
             email: document.getElementById("bpg-email").value.trim(),
             phone: document.getElementById("bpg-phone").value.trim(),
             service: document.getElementById("bpg-service").value,
-            date: document.getElementById("bpg-date").value,
-            time: document.getElementById("bpg-time").value,
+            date: dateInput ? dateInput.value : "",
+            time: timeSelect ? timeSelect.value : "",
             notes: document.getElementById("bpg-notes").value.trim(),
             hp: document.getElementById("bpg-hp").value.trim(),
             lang: currentLang
           };
 
           const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
-          if (!payload.name || !emailOk || !payload.phone || !payload.date || !payload.time) {
+          if (!payload.name || !emailOk || !payload.phone || !payload.date || !payload.time || (selectedOption && selectedOption.disabled)) {
             renderStatus("error", "book_msg_validation", null);
             return;
           }
 
-          if (payload.date < getLocalTodayString()) {
+          if (payload.date < getBrasiliaTodayString() || isSlotPastBrasilia(payload.date, payload.time)) {
             renderStatus("error", "book_msg_past", null);
+            fetchAvailability(payload.date);
             return;
           }
 
@@ -1338,12 +1557,17 @@
 
             if (result && result.ok) {
               renderStatus("success", "book_msg_success", null);
+              availRequestId += 1;
+              lastAvailability = null;
               form.reset();
-              if (dateInput) dateInput.min = getLocalTodayString();
+              if (dateInput) dateInput.min = getBrasiliaTodayString();
+              renderTimeSelect();
             } else if (result && result.error === "conflict") {
               renderStatus("error", "book_msg_conflict", null);
+              fetchAvailability(payload.date);
             } else if (result && result.error === "past") {
               renderStatus("error", "book_msg_past", null);
+              fetchAvailability(payload.date);
             } else if (result && result.error === "validation") {
               renderStatus("error", "book_msg_validation", null);
             } else {
