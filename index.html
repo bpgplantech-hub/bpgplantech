@@ -223,15 +223,23 @@
       border-radius: 8px;
       font-weight: 700;
       font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       white-space: nowrap;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
       display: inline-block;
     }
 
-    #bpg-site .bpg-btn-primary:hover {
+    #bpg-site .bpg-btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
       color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
 
     #bpg-site .bpg-btn-secondary {
@@ -385,6 +393,158 @@
       color: var(--bpg-muted);
     }
 
+    /* AGENDAMENTO */
+    #bpg-site .bpg-booking-box {
+      background-color: var(--bpg-bg-card);
+      border: 1px solid var(--bpg-border);
+      border-top: 4px solid var(--bpg-teal);
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    #bpg-site .bpg-booking-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    #bpg-site .bpg-booking-header h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-booking-header p {
+      color: var(--bpg-muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    #bpg-site .bpg-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    #bpg-site .bpg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #bpg-site .bpg-field-full {
+      grid-column: 1 / -1;
+    }
+
+    #bpg-site .bpg-field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    #bpg-site .bpg-input {
+      background-color: #0B1120;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      width: 100%;
+      color-scheme: dark;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #bpg-site .bpg-input:focus {
+      outline: none;
+      border-color: var(--bpg-teal);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    }
+
+    #bpg-site .bpg-input::placeholder {
+      color: #64748B;
+    }
+
+    #bpg-site textarea.bpg-input {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    #bpg-site .bpg-honeypot {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #bpg-site .bpg-booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    #bpg-site .bpg-booking-note {
+      font-size: 0.86rem;
+      color: var(--bpg-muted);
+      margin: 0;
+      max-width: 480px;
+    }
+
+    #bpg-site .bpg-status {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    #bpg-site .bpg-status.show {
+      display: block;
+    }
+
+    #bpg-site .bpg-status-success {
+      background-color: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #CCFBF1;
+    }
+
+    #bpg-site .bpg-status-error {
+      background-color: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #FFEDD5;
+    }
+
+    #bpg-site .bpg-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    #bpg-site .bpg-status-link {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    #bpg-site .bpg-status-link:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
     /* CONTATO */
     #bpg-site .bpg-contact {
       background: linear-gradient(135deg, var(--bpg-royal), #0F172A);
@@ -456,6 +616,13 @@
       #bpg-site .bpg-about-box { grid-template-columns: 1fr; padding: 32px 24px; }
       #bpg-site .bpg-hero h1 { font-size: 2.2rem; }
       #bpg-site .bpg-nav-links { display: none; }
+      #bpg-site .bpg-booking-box { padding: 32px 24px; }
+    }
+
+    @media (max-width: 640px) {
+      #bpg-site .bpg-form-grid { grid-template-columns: 1fr; }
+      #bpg-site .bpg-booking-actions { flex-direction: column; align-items: stretch; }
+      #bpg-site .bpg-booking-actions .bpg-btn-primary { width: 100%; text-align: center; }
     }
 
     @media (max-width: 560px) {
@@ -480,6 +647,7 @@
             <div class="bpg-nav-links">
               <a href="#servicos" data-i18n="nav_solutions">Soluções</a>
               <a href="#sobre" data-i18n="nav_about">Sobre</a>
+              <a href="#agendamento" data-i18n="nav_booking">Agendamento</a>
               <a href="#contato" data-i18n="nav_contact">Contato</a>
             </div>
             <div class="bpg-lang-switch" role="group" aria-label="Idioma / Language">
@@ -500,7 +668,7 @@
         <h1 data-i18n-html="hero_title">Planejamento técnico e <span>tecnologia</span> para operações de alta performance.</h1>
         <p data-i18n="hero_desc">Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.</p>
         <div class="bpg-cta-group">
-          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="bpg-btn-primary" data-i18n="hero_cta_primary" data-i18n-wa="wa_msg_hero">Solicitar Proposta</a>
+          <a href="#agendamento" class="bpg-btn-primary" data-i18n="hero_cta_primary">Agendar Reunião</a>
           <a href="#servicos" class="bpg-btn-secondary" data-i18n="hero_cta_secondary">Conhecer Soluções</a>
         </div>
       </div>
@@ -582,6 +750,89 @@
       </div>
     </section>
 
+    <!-- AGENDAMENTO (INTEGRADO AO GOOGLE) -->
+    <section id="agendamento" class="bpg-section" style="padding-top: 0;">
+      <div class="bpg-container">
+        <div class="bpg-booking-box">
+          <div class="bpg-booking-header">
+            <span class="bpg-badge" data-i18n="book_badge">Agendamento Online</span>
+            <h2 data-i18n="book_title">Agende uma conversa técnica</h2>
+            <p data-i18n="book_subtitle">Escolha a data, o horário e o assunto. O pedido segue direto para o e-mail Google da BPGPlanTech e entra na nossa agenda.</p>
+          </div>
+
+          <form id="bpg-booking-form" novalidate>
+            <!-- Campo oculto contra spam -->
+            <input type="text" id="bpg-hp" name="website" class="bpg-honeypot" tabindex="-1" autocomplete="off">
+
+            <div class="bpg-form-grid">
+              <div class="bpg-field">
+                <label for="bpg-name" data-i18n="book_label_name">Nome completo *</label>
+                <input id="bpg-name" name="name" type="text" class="bpg-input" required placeholder="Seu nome" data-i18n-placeholder="book_ph_name">
+              </div>
+
+              <div class="bpg-field">
+                <label for="bpg-company" data-i18n="book_label_company">Empresa</label>
+                <input id="bpg-company" name="company" type="text" class="bpg-input" placeholder="Nome da empresa (opcional)" data-i18n-placeholder="book_ph_company">
+              </div>
+
+              <div class="bpg-field">
+                <label for="bpg-email" data-i18n="book_label_email">Seu e-mail *</label>
+                <input id="bpg-email" name="email" type="email" class="bpg-input" required placeholder="voce@empresa.com" data-i18n-placeholder="book_ph_email">
+              </div>
+
+              <div class="bpg-field">
+                <label for="bpg-phone" data-i18n="book_label_phone">WhatsApp / Telefone *</label>
+                <input id="bpg-phone" name="phone" type="tel" class="bpg-input" required placeholder="+55 (54) 9 9999-9999" data-i18n-placeholder="book_ph_phone">
+              </div>
+
+              <div class="bpg-field bpg-field-full">
+                <label for="bpg-service" data-i18n="book_label_service">Assunto / Pilar *</label>
+                <select id="bpg-service" name="service" class="bpg-input" required>
+                  <option value="ti" data-i18n="book_opt_ti">Projetos de Tecnologia (TI)</option>
+                  <option value="av" data-i18n="book_opt_av">Audiovisual (Projeção e Som)</option>
+                  <option value="manutencao" data-i18n="book_opt_maint">Gestão de Manutenção (Trello / KPIs)</option>
+                  <option value="outro" data-i18n="book_opt_other">Outro assunto</option>
+                </select>
+              </div>
+
+              <div class="bpg-field">
+                <label for="bpg-date" data-i18n="book_label_date">Data desejada *</label>
+                <input id="bpg-date" name="date" type="date" class="bpg-input" required>
+              </div>
+
+              <div class="bpg-field">
+                <label for="bpg-time" data-i18n="book_label_time">Horário (Brasília / GMT-3) *</label>
+                <select id="bpg-time" name="time" class="bpg-input" required>
+                  <option value="" data-i18n="book_opt_time_default">Selecione um horário</option>
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="13:00">13:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
+                </select>
+              </div>
+
+              <div class="bpg-field bpg-field-full">
+                <label for="bpg-notes" data-i18n="book_label_notes">Resumo da necessidade</label>
+                <textarea id="bpg-notes" name="notes" class="bpg-input" placeholder="Descreva brevemente o projeto, local ou dúvida..." data-i18n-placeholder="book_ph_notes"></textarea>
+              </div>
+            </div>
+
+            <div class="bpg-booking-actions">
+              <p class="bpg-booking-note" data-i18n="book_note">Você receberá confirmação no e-mail informado. O atendimento padrão dura 1 hora (online ou presencial em Gramado/Canela).</p>
+              <button type="submit" id="bpg-book-submit" class="bpg-btn-primary" data-i18n="book_submit">Solicitar Agendamento</button>
+            </div>
+
+            <div id="bpg-booking-status" class="bpg-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTATO -->
     <section id="contato" class="bpg-section" style="padding-top: 0;">
       <div class="bpg-container">
@@ -614,7 +865,13 @@
   <script>
     (function () {
       const PHONE = "5554992810532";
+      const COMPANY_EMAIL = "bpgplantech@gmail.com";
+      // Cole aqui a URL /exec do seu Google Apps Script após implantar (Passo 2 abaixo):
+      const BOOKING_ENDPOINT = "COLE_AQUI_A_URL_DO_GOOGLE_APPS_SCRIPT";
       const LANG_HTML = { pt: "pt-BR", en: "en", es: "es" };
+
+      let currentLang = "pt";
+      let lastStatus = null;
 
       const translations = {
         pt: {
@@ -622,16 +879,16 @@
           meta_desc: "Projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros. Gramado e Canela - RS.",
           nav_solutions: "Soluções",
           nav_about: "Sobre",
+          nav_booking: "Agendamento",
           nav_contact: "Contato",
           nav_whatsapp: "Falar no WhatsApp",
           wa_msg_nav: "Olá! Gostaria de solicitar um orçamento com a BPGPlanTech.",
-          wa_msg_hero: "Olá! Quero conversar sobre um projeto para minha empresa.",
           wa_msg_contact: "Olá! Vim pelo site da BPGPlanTech e gostaria de conversar.",
           wa_msg_float: "Olá! Gostaria de mais informações sobre a BPGPlanTech.",
           hero_badge: "Tecnologia • Audiovisual • Gestão de Manutenção",
           hero_title: "Planejamento técnico e <span>tecnologia</span> para operações de alta performance.",
           hero_desc: "Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.",
-          hero_cta_primary: "Solicitar Proposta",
+          hero_cta_primary: "Agendar Reunião",
           hero_cta_secondary: "Conhecer Soluções",
           services_title: "Nossos Pilares de Atuação",
           services_subtitle: "Soluções sob medida que unem visão técnica de campo, organização de processos e foco em resultado.",
@@ -664,6 +921,39 @@
           stat3_desc: "Atendimento presencial e consultoria remota",
           stat4_title: "Sob Medida",
           stat4_desc: "Projetos escaláveis para o porte da sua operação",
+          book_badge: "Agendamento Online",
+          book_title: "Agende uma conversa técnica",
+          book_subtitle: "Escolha a data, o horário e o assunto. O pedido segue direto para o e-mail Google da BPGPlanTech e entra na nossa agenda.",
+          book_label_name: "Nome completo *",
+          book_ph_name: "Seu nome",
+          book_label_company: "Empresa",
+          book_ph_company: "Nome da empresa (opcional)",
+          book_label_email: "Seu e-mail *",
+          book_ph_email: "voce@empresa.com",
+          book_label_phone: "WhatsApp / Telefone *",
+          book_ph_phone: "+55 (54) 9 9999-9999",
+          book_label_service: "Assunto / Pilar *",
+          book_opt_ti: "Projetos de Tecnologia (TI)",
+          book_opt_av: "Audiovisual (Projeção e Som)",
+          book_opt_maint: "Gestão de Manutenção (Trello / KPIs)",
+          book_opt_other: "Outro assunto",
+          book_label_date: "Data desejada *",
+          book_label_time: "Horário (Brasília / GMT-3) *",
+          book_opt_time_default: "Selecione um horário",
+          book_label_notes: "Resumo da necessidade",
+          book_ph_notes: "Descreva brevemente o projeto, local ou dúvida...",
+          book_note: "Você receberá confirmação no e-mail informado. O atendimento padrão dura 1 hora (online ou presencial em Gramado/Canela).",
+          book_submit: "Solicitar Agendamento",
+          book_sending: "Enviando...",
+          book_msg_success: "Agendamento registrado! Enviamos uma confirmação e o convite da Google Agenda para o seu e-mail.",
+          book_msg_conflict: "Esse horário já está ocupado na nossa agenda. Escolha outra data ou horário, por favor.",
+          book_msg_past: "Escolha uma data e um horário futuros para realizar o agendamento.",
+          book_msg_validation: "Preencha corretamente nome, e-mail válido, telefone, data e horário.",
+          book_msg_error: "Não foi possível concluir o envio automático agora. Você pode enviar os dados preenchidos por e-mail ou WhatsApp abaixo:",
+          book_msg_unconfigured: "A integração automática do agendamento ainda está em configuração. Por enquanto, envie seu pedido com os dados já preenchidos por e-mail ou WhatsApp:",
+          book_btn_mailto: "Enviar por E-mail",
+          book_btn_whatsapp: "Enviar pelo WhatsApp",
+          book_mail_subject: "Agendamento BPGPlanTech",
           contact_title: "Pronto para elevar o nível da sua operação?",
           contact_desc: "Envie uma mensagem direta e vamos desenhar a melhor solução de tecnologia, audiovisual ou gestão de manutenção para a sua empresa.",
           contact_cta: "Chamar no WhatsApp Agora",
@@ -676,16 +966,16 @@
           meta_desc: "IT projects, professional audiovisual systems, and strategic maintenance management with clear reporting. Gramado & Canela - RS, Brazil.",
           nav_solutions: "Solutions",
           nav_about: "About",
+          nav_booking: "Scheduling",
           nav_contact: "Contact",
           nav_whatsapp: "Chat on WhatsApp",
           wa_msg_nav: "Hello! I would like to request a quote from BPGPlanTech.",
-          wa_msg_hero: "Hello! I would like to discuss a project for my company.",
           wa_msg_contact: "Hello! I visited the BPGPlanTech website and would like to talk.",
           wa_msg_float: "Hello! I would like more information about BPGPlanTech.",
           hero_badge: "Technology • Audiovisual • Maintenance Management",
           hero_title: "Technical planning and <span>technology</span> for high-performance operations.",
           hero_desc: "We integrate IT projects, professional audiovisual systems, and strategic maintenance management with clear reports to bring predictability and control to your business.",
-          hero_cta_primary: "Request a Proposal",
+          hero_cta_primary: "Schedule a Meeting",
           hero_cta_secondary: "Explore Solutions",
           services_title: "Our Core Pillars",
           services_subtitle: "Tailored solutions combining hands-on field expertise, structured processes, and a results-driven approach.",
@@ -718,6 +1008,39 @@
           stat3_desc: "On-site service and remote consulting",
           stat4_title: "Tailored",
           stat4_desc: "Scalable projects sized for your operation",
+          book_badge: "Online Scheduling",
+          book_title: "Book a technical call",
+          book_subtitle: "Choose a date, time, and topic. Your request goes straight to BPGPlanTech's Google email and calendar.",
+          book_label_name: "Full name *",
+          book_ph_name: "Your name",
+          book_label_company: "Company",
+          book_ph_company: "Company name (optional)",
+          book_label_email: "Your email *",
+          book_ph_email: "you@company.com",
+          book_label_phone: "WhatsApp / Phone *",
+          book_ph_phone: "+55 (54) 9 9999-9999",
+          book_label_service: "Topic / Pillar *",
+          book_opt_ti: "Technology Projects (IT)",
+          book_opt_av: "Audiovisual (Projection & Sound)",
+          book_opt_maint: "Maintenance Management (Trello / KPIs)",
+          book_opt_other: "Other topic",
+          book_label_date: "Preferred date *",
+          book_label_time: "Time (Brasília / GMT-3) *",
+          book_opt_time_default: "Select a time",
+          book_label_notes: "Brief summary",
+          book_ph_notes: "Briefly describe your project, location, or question...",
+          book_note: "You will receive confirmation at the email address provided. Standard sessions last 1 hour (online or on-site in Gramado/Canela).",
+          book_submit: "Request Booking",
+          book_sending: "Sending...",
+          book_msg_success: "Booking registered! We sent a confirmation and Google Calendar invite to your email.",
+          book_msg_conflict: "That time slot is already booked on our calendar. Please pick another date or time.",
+          book_msg_past: "Please choose a future date and time.",
+          book_msg_validation: "Please fill in your name, valid email, phone, date, and time.",
+          book_msg_error: "We could not complete the automatic submission right now. Send your details by email or WhatsApp below:",
+          book_msg_unconfigured: "Automatic booking integration is still being configured. For now, send your pre-filled request by email or WhatsApp:",
+          book_btn_mailto: "Send by Email",
+          book_btn_whatsapp: "Send via WhatsApp",
+          book_mail_subject: "BPGPlanTech Booking",
           contact_title: "Ready to elevate your operation?",
           contact_desc: "Send us a direct message and let's design the best technology, audiovisual, or maintenance management solution for your business.",
           contact_cta: "Message on WhatsApp Now",
@@ -730,16 +1053,16 @@
           meta_desc: "Proyectos de TI, sistemas audiovisuales profesionales y gestión estratégica de mantenimiento con informes claros. Gramado y Canela - RS, Brasil.",
           nav_solutions: "Soluciones",
           nav_about: "Nosotros",
+          nav_booking: "Agendar",
           nav_contact: "Contacto",
           nav_whatsapp: "Hablar por WhatsApp",
           wa_msg_nav: "¡Hola! Me gustaría solicitar un presupuesto con BPGPlanTech.",
-          wa_msg_hero: "¡Hola! Quiero conversar sobre un proyecto para mi empresa.",
           wa_msg_contact: "¡Hola! Visité el sitio web de BPGPlanTech y me gustaría conversar.",
           wa_msg_float: "¡Hola! Me gustaría recibir más información sobre BPGPlanTech.",
           hero_badge: "Tecnología • Audiovisual • Gestión de Mantenimiento",
           hero_title: "Planificación técnica y <span>tecnología</span> para operaciones de alto rendimiento.",
           hero_desc: "Integramos proyectos de TI, sistemas audiovisuales profesionales y gestión estratégica de mantenimiento con informes claros para dar previsibilidad y control a tu negocio.",
-          hero_cta_primary: "Solicitar Propuesta",
+          hero_cta_primary: "Agendar Reunión",
           hero_cta_secondary: "Conocer Soluciones",
           services_title: "Nuestros Pilares de Actuación",
           services_subtitle: "Soluciones a medida que unen visión técnica de campo, organización de procesos y enfoque en resultados.",
@@ -772,6 +1095,39 @@
           stat3_desc: "Atención presencial y consultoría remota",
           stat4_title: "A Medida",
           stat4_desc: "Proyectos escalables según tu operación",
+          book_badge: "Agenda Online",
+          book_title: "Agenda una reunión técnica",
+          book_subtitle: "Elige la fecha, el horario y el tema. Tu solicitud llega directo al correo Google de BPGPlanTech y entra en nuestra agenda.",
+          book_label_name: "Nombre completo *",
+          book_ph_name: "Tu nombre",
+          book_label_company: "Empresa",
+          book_ph_company: "Nombre de la empresa (opcional)",
+          book_label_email: "Tu correo *",
+          book_ph_email: "tu@empresa.com",
+          book_label_phone: "WhatsApp / Teléfono *",
+          book_ph_phone: "+55 (54) 9 9999-9999",
+          book_label_service: "Tema / Pilar *",
+          book_opt_ti: "Proyectos de Tecnología (TI)",
+          book_opt_av: "Audiovisual (Proyección y Sonido)",
+          book_opt_maint: "Gestión de Mantenimiento (Trello / KPIs)",
+          book_opt_other: "Otro tema",
+          book_label_date: "Fecha deseada *",
+          book_label_time: "Horario (Brasilia / GMT-3) *",
+          book_opt_time_default: "Selecciona un horario",
+          book_label_notes: "Resumen de la necesidad",
+          book_ph_notes: "Describe brevemente tu proyecto, ubicación o consulta...",
+          book_note: "Recibirás confirmación en el correo indicado. La reunión estándar dura 1 hora (online o presencial en Gramado/Canela).",
+          book_submit: "Solicitar Turno",
+          book_sending: "Enviando...",
+          book_msg_success: "¡Solicitud registrada! Enviamos la confirmación y la invitación de Google Calendar a tu correo.",
+          book_msg_conflict: "Ese horario ya está ocupado en nuestra agenda. Elige otra fecha u horario, por favor.",
+          book_msg_past: "Elige una fecha y un horario futuros.",
+          book_msg_validation: "Completa correctamente nombre, correo válido, teléfono, fecha y horario.",
+          book_msg_error: "No fue posible completar el envío automático ahora. Puedes enviar los datos por correo o WhatsApp abajo:",
+          book_msg_unconfigured: "La integración automática de la agenda aún está en configuración. Por ahora, envía tu solicitud prellenada por correo o WhatsApp:",
+          book_btn_mailto: "Enviar por Correo",
+          book_btn_whatsapp: "Enviar por WhatsApp",
+          book_mail_subject: "Agendamiento BPGPlanTech",
           contact_title: "¿Listo para elevar el nivel de tu operación?",
           contact_desc: "Envíanos un mensaje directo y diseñemos la mejor solución de tecnología, audiovisual o gestión de mantenimiento para tu empresa.",
           contact_cta: "Escribir por WhatsApp Ahora",
@@ -781,8 +1137,87 @@
         }
       };
 
+      const statusBox = document.getElementById("bpg-booking-status");
+      const form = document.getElementById("bpg-booking-form");
+      const submitBtn = document.getElementById("bpg-book-submit");
+      const dateInput = document.getElementById("bpg-date");
+
+      function getLocalTodayString() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      }
+
+      if (dateInput) {
+        dateInput.min = getLocalTodayString();
+      }
+
+      function getServiceText(code, lang) {
+        const dict = translations[lang] || translations.pt;
+        const map = {
+          ti: dict.book_opt_ti,
+          av: dict.book_opt_av,
+          manutencao: dict.book_opt_maint,
+          outro: dict.book_opt_other
+        };
+        return map[code] || code;
+      }
+
+      function buildFallbackText(payload, lang) {
+        const serviceName = getServiceText(payload.service, lang);
+        return [
+          `BPGPlanTech - ${translations[lang].book_mail_subject}`,
+          `Nome: ${payload.name}`,
+          payload.company ? `Empresa: ${payload.company}` : "",
+          `E-mail: ${payload.email}`,
+          `Telefone/WhatsApp: ${payload.phone}`,
+          `Assunto: ${serviceName}`,
+          `Data: ${payload.date}`,
+          `Horário (GMT-3): ${payload.time}`,
+          payload.notes ? `Resumo: ${payload.notes}` : ""
+        ].filter(Boolean).join("\n");
+      }
+
+      function renderStatus(type, msgKey, fallbackPayload) {
+        lastStatus = { type, msgKey, fallbackPayload };
+        if (!statusBox) return;
+
+        const dict = translations[currentLang];
+        statusBox.innerHTML = "";
+        statusBox.className = `bpg-status show ${type === "success" ? "bpg-status-success" : "bpg-status-error"}`;
+
+        const textEl = document.createElement("div");
+        textEl.textContent = dict[msgKey] || "";
+        statusBox.appendChild(textEl);
+
+        if (fallbackPayload) {
+          const actions = document.createElement("div");
+          actions.className = "bpg-status-actions";
+
+          const bodyText = buildFallbackText(fallbackPayload, currentLang);
+          const subject = `${dict.book_mail_subject} - ${fallbackPayload.name}`;
+
+          const mailLink = document.createElement("a");
+          mailLink.className = "bpg-status-link";
+          mailLink.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+          mailLink.textContent = dict.book_btn_mailto;
+
+          const waLink = document.createElement("a");
+          waLink.className = "bpg-status-link";
+          waLink.target = "_blank";
+          waLink.rel = "noopener noreferrer";
+          waLink.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(bodyText)}`;
+          waLink.textContent = dict.book_btn_whatsapp;
+
+          actions.appendChild(mailLink);
+          actions.appendChild(waLink);
+          statusBox.appendChild(actions);
+        }
+      }
+
       function setLanguage(lang) {
         if (!translations[lang]) lang = "pt";
+        currentLang = lang;
         const dict = translations[lang];
 
         document.documentElement.lang = LANG_HTML[lang];
@@ -801,6 +1236,11 @@
           if (dict[key] !== undefined) el.innerHTML = dict[key];
         });
 
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+        });
+
         document.querySelectorAll("[data-i18n-wa]").forEach((el) => {
           const key = el.getAttribute("data-i18n-wa");
           if (dict[key] !== undefined) {
@@ -813,6 +1253,10 @@
           btn.classList.toggle("active", isActive);
           btn.setAttribute("aria-pressed", String(isActive));
         });
+
+        if (lastStatus) {
+          renderStatus(lastStatus.type, lastStatus.msgKey, lastStatus.fallbackPayload);
+        }
 
         try {
           localStorage.setItem("bpg_lang", lang);
@@ -840,6 +1284,73 @@
           setLanguage(btn.getAttribute("data-lang"));
         });
       });
+
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const payload = {
+            name: document.getElementById("bpg-name").value.trim(),
+            company: document.getElementById("bpg-company").value.trim(),
+            email: document.getElementById("bpg-email").value.trim(),
+            phone: document.getElementById("bpg-phone").value.trim(),
+            service: document.getElementById("bpg-service").value,
+            date: document.getElementById("bpg-date").value,
+            time: document.getElementById("bpg-time").value,
+            notes: document.getElementById("bpg-notes").value.trim(),
+            hp: document.getElementById("bpg-hp").value.trim(),
+            lang: currentLang
+          };
+
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+          if (!payload.name || !emailOk || !payload.phone || !payload.date || !payload.time) {
+            renderStatus("error", "book_msg_validation", null);
+            return;
+          }
+
+          if (payload.date < getLocalTodayString()) {
+            renderStatus("error", "book_msg_past", null);
+            return;
+          }
+
+          if (!BOOKING_ENDPOINT || BOOKING_ENDPOINT.indexOf("https://script.google.com/macros/s/AKfycbyvkJP9JZBJyOl9n1GhKI_dtKT1OEk5g8UO0CXWPrb-TaPv7HecDzdnRYizzN7D6G8K2w/exec") !== -1) {
+            renderStatus("error", "book_msg_unconfigured", payload);
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = translations[currentLang].book_sending;
+
+          try {
+            const response = await fetch(BOOKING_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (result && result.ok) {
+              renderStatus("success", "book_msg_success", null);
+              form.reset();
+              if (dateInput) dateInput.min = getLocalTodayString();
+            } else if (result && result.error === "conflict") {
+              renderStatus("error", "book_msg_conflict", null);
+            } else if (result && result.error === "past") {
+              renderStatus("error", "book_msg_past", null);
+            } else if (result && result.error === "validation") {
+              renderStatus("error", "book_msg_validation", null);
+            } else {
+              renderStatus("error", "book_msg_error", payload);
+            }
+          } catch (err) {
+            renderStatus("error", "book_msg_error", payload);
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = translations[currentLang].book_submit;
+          }
+        });
+      }
 
       setLanguage(getInitialLanguage());
     })();
