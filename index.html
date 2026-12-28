@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BPGPlanTech — Tecnologia, Audiovisual e Gestão de Manutenção</title>
-  <meta name="description" content="Projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros. Gramado e Canela - RS.">
+  <meta id="bpg-meta-desc" name="description" content="Projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros. Gramado e Canela - RS.">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 
@@ -76,20 +76,27 @@
     }
 
     #bpg-site .bpg-logo-img {
-      height: 76px;
+      height: 70px;
       width: auto;
-      max-width: 110px;
+      max-width: 150px;
       object-fit: contain;
       display: block;
-      border-radius: 6px;
-      mix-blend-mode: lighten;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      padding: 4px;
+    }
+
+    #bpg-site .bpg-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     #bpg-site .bpg-nav-links {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     #bpg-site .bpg-nav-links a {
@@ -105,9 +112,46 @@
       color: var(--bpg-teal);
     }
 
+    /* SELETOR DE IDIOMAS */
+    #bpg-site .bpg-lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    #bpg-site .bpg-lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--bpg-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+      line-height: 1;
+    }
+
+    #bpg-site .bpg-lang-btn:hover {
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-lang-btn.active {
+      background-color: var(--bpg-teal);
+      color: #0B1120;
+    }
+
     #bpg-site .bpg-btn-nav {
       background-color: var(--bpg-coral);
       color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.95rem;
       padding: 10px 20px;
       border-radius: 6px;
       font-weight: 700;
@@ -126,7 +170,7 @@
     #bpg-site .bpg-hero {
       padding: 88px 0 96px;
       background: linear-gradient(135deg, rgba(7, 11, 22, 0.92) 0%, rgba(11, 17, 32, 0.80) 55%, rgba(29, 78, 216, 0.45) 100%),
-                  url('https://dev-bpg-plan-tech.pantheonsite.io/wp-content/uploads/2026/12/2026-12-27-Banner-Site-e-LinkedIn-16x9-BPGPlanTech.jpg') center/cover no-repeat;
+                  url('banner.jpg') center/cover no-repeat;
       border-bottom: 1px solid var(--bpg-border);
       text-align: left;
     }
@@ -407,15 +451,19 @@
     }
 
     /* RESPONSIVIDADE */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       #bpg-site .bpg-grid-3 { grid-template-columns: 1fr; }
       #bpg-site .bpg-about-box { grid-template-columns: 1fr; padding: 32px 24px; }
       #bpg-site .bpg-hero h1 { font-size: 2.2rem; }
+      #bpg-site .bpg-nav-links { display: none; }
     }
 
-    @media (max-width: 680px) {
-      #bpg-site .bpg-nav-links a:not(.bpg-btn-nav) { display: none; }
-      #bpg-site .bpg-logo-img { height: 64px; }
+    @media (max-width: 560px) {
+      #bpg-site .bpg-logo-img { height: 56px; }
+      #bpg-site .bpg-nav-actions { gap: 10px; }
+      #bpg-site .bpg-btn-nav { padding: 8px 14px; font-size: 0.85rem; }
+      #bpg-site .bpg-stats { grid-template-columns: 1fr; }
+      #bpg-site .bpg-contact { padding: 40px 24px; }
     }
   </style>
 </head>
@@ -426,13 +474,20 @@
       <div class="bpg-container">
         <nav class="bpg-nav">
           <a href="#bpg-site" class="bpg-logo-wrap">
-            <img src="https://dev-bpg-plan-tech.pantheonsite.io/wp-content/uploads/2026/12/2026-12-27-Logo-BPGPlanTech-Fundo-Escuro.jpg" alt="Logo BPGPlanTech" class="bpg-logo-img">
+            <img src="logo.jpg" alt="Logo BPGPlanTech" class="bpg-logo-img">
           </a>
-          <div class="bpg-nav-links">
-            <a href="#servicos">Soluções</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato</a>
-            <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20BPGPlanTech." target="_blank" class="bpg-btn-nav">Falar no WhatsApp</a>
+          <div class="bpg-nav-actions">
+            <div class="bpg-nav-links">
+              <a href="#servicos" data-i18n="nav_solutions">Soluções</a>
+              <a href="#sobre" data-i18n="nav_about">Sobre</a>
+              <a href="#contato" data-i18n="nav_contact">Contato</a>
+            </div>
+            <div class="bpg-lang-switch" role="group" aria-label="Idioma / Language">
+              <button type="button" class="bpg-lang-btn active" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+              <button type="button" class="bpg-lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+              <button type="button" class="bpg-lang-btn" data-lang="es" aria-pressed="false" title="Español">ES</button>
+            </div>
+            <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20BPGPlanTech." target="_blank" rel="noopener noreferrer" class="bpg-btn-nav" data-i18n="nav_whatsapp" data-i18n-wa="wa_msg_nav">Falar no WhatsApp</a>
           </div>
         </nav>
       </div>
@@ -441,12 +496,12 @@
     <!-- HERO -->
     <section class="bpg-hero">
       <div class="bpg-container">
-        <span class="bpg-badge">Tecnologia • Audiovisual • Gestão de Manutenção</span>
-        <h1>Planejamento técnico e <span>tecnologia</span> para operações de alta performance.</h1>
-        <p>Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.</p>
+        <span class="bpg-badge" data-i18n="hero_badge">Tecnologia • Audiovisual • Gestão de Manutenção</span>
+        <h1 data-i18n-html="hero_title">Planejamento técnico e <span>tecnologia</span> para operações de alta performance.</h1>
+        <p data-i18n="hero_desc">Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.</p>
         <div class="bpg-cta-group">
-          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa." target="_blank" class="bpg-btn-primary">Solicitar Proposta</a>
-          <a href="#servicos" class="bpg-btn-secondary">Conhecer Soluções</a>
+          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="bpg-btn-primary" data-i18n="hero_cta_primary" data-i18n-wa="wa_msg_hero">Solicitar Proposta</a>
+          <a href="#servicos" class="bpg-btn-secondary" data-i18n="hero_cta_secondary">Conhecer Soluções</a>
         </div>
       </div>
     </section>
@@ -455,41 +510,41 @@
     <section id="servicos" class="bpg-section">
       <div class="bpg-container">
         <div class="bpg-section-header">
-          <h2>Nossos Pilares de Atuação</h2>
-          <p>Soluções sob medida que unem visão técnica de campo, organização de processos e foco em resultado.</p>
+          <h2 data-i18n="services_title">Nossos Pilares de Atuação</h2>
+          <p data-i18n="services_subtitle">Soluções sob medida que unem visão técnica de campo, organização de processos e foco em resultado.</p>
         </div>
 
         <div class="bpg-grid-3">
           <div class="bpg-card bpg-card-accent-blue">
-            <h3>Projetos de Tecnologia (TI)</h3>
-            <p>Estruturação e consultoria tecnológica para garantir estabilidade, segurança e continuidade na operação da sua empresa.</p>
+            <h3 data-i18n="p1_title">Projetos de Tecnologia (TI)</h3>
+            <p data-i18n="p1_desc">Estruturação e consultoria tecnológica para garantir estabilidade, segurança e continuidade na operação da sua empresa.</p>
             <ul>
-              <li>Infraestrutura de redes e servidores</li>
-              <li>Consultoria e suporte técnico especializado</li>
-              <li>Otimização de sistemas e PDVs</li>
-              <li>Padronização de ativos de TI</li>
+              <li data-i18n="p1_li1">Infraestrutura de redes e servidores</li>
+              <li data-i18n="p1_li2">Consultoria e suporte técnico especializado</li>
+              <li data-i18n="p1_li3">Otimização de sistemas e PDVs</li>
+              <li data-i18n="p1_li4">Padronização de ativos de TI</li>
             </ul>
           </div>
 
           <div class="bpg-card bpg-card-accent-coral">
-            <h3>Audiovisual (Projeção &amp; Som)</h3>
-            <p>Implantação e configuração de ambientes imersivos com áudio, vídeo e automação de alto padrão.</p>
+            <h3 data-i18n="p2_title">Audiovisual (Projeção &amp; Som)</h3>
+            <p data-i18n="p2_desc">Implantação e configuração de ambientes imersivos com áudio, vídeo e automação de alto padrão.</p>
             <ul>
-              <li>Sistemas de projeção e telões</li>
-              <li>Sonorização ambiente e profissional</li>
-              <li>Automação de cenários e controle</li>
-              <li>Manutenção preventiva de equipamentos AV</li>
+              <li data-i18n="p2_li1">Sistemas de projeção e telões</li>
+              <li data-i18n="p2_li2">Sonorização ambiente e profissional</li>
+              <li data-i18n="p2_li3">Automação de cenários e controle</li>
+              <li data-i18n="p2_li4">Manutenção preventiva de equipamentos AV</li>
             </ul>
           </div>
 
           <div class="bpg-card bpg-card-accent-teal">
-            <h3>Gestão de Manutenção</h3>
-            <p>Transforme a manutenção corretiva em controle total com fluxos organizados no Trello e indicadores gerenciais.</p>
+            <h3 data-i18n="p3_title">Gestão de Manutenção</h3>
+            <p data-i18n="p3_desc">Transforme a manutenção corretiva em controle total com fluxos organizados no Trello e indicadores gerenciais.</p>
             <ul>
-              <li>Implantação de quadros e rotinas no Trello</li>
-              <li>Relatórios mensais com KPIs claros</li>
-              <li>Controle de preventivas e ordens de serviço</li>
-              <li>Gestão de escalas e padronização técnica</li>
+              <li data-i18n="p3_li1">Implantação de quadros e rotinas no Trello</li>
+              <li data-i18n="p3_li2">Relatórios mensais com KPIs claros</li>
+              <li data-i18n="p3_li3">Controle de preventivas e ordens de serviço</li>
+              <li data-i18n="p3_li4">Gestão de escalas e padronização técnica</li>
             </ul>
           </div>
         </div>
@@ -501,26 +556,26 @@
       <div class="bpg-container">
         <div class="bpg-about-box">
           <div>
-            <h2>Da estratégia ao campo: execução sem ruído.</h2>
-            <p>A <strong>BPGPlanTech</strong> nasceu com o propósito de eliminar o improviso na gestão técnica das empresas. Combinamos experiência prática em operações complexas com ferramentas modernas de planejamento e dados.</p>
-            <p>Atendemos empresas que precisam de parceiros confiáveis para projetar, implementar e manter sua infraestrutura rodando sem paradas inesperadas.</p>
+            <h2 data-i18n="about_title">Da estratégia ao campo: execução sem ruído.</h2>
+            <p data-i18n-html="about_p1">A <strong>BPGPlanTech</strong> nasceu com o propósito de eliminar o improviso na gestão técnica das empresas. Combinamos experiência prática em operações complexas com ferramentas modernas de planejamento e dados.</p>
+            <p data-i18n="about_p2">Atendemos empresas que precisam de parceiros confiáveis para projetar, implementar e manter sua infraestrutura rodando sem paradas inesperadas.</p>
           </div>
           <div class="bpg-stats">
             <div class="bpg-stat-item">
-              <strong>3 Pilares</strong>
-              <span>TI, Audiovisual e Manutenção integrados</span>
+              <strong data-i18n="stat1_title">3 Pilares</strong>
+              <span data-i18n="stat1_desc">TI, Audiovisual e Manutenção integrados</span>
             </div>
             <div class="bpg-stat-item">
-              <strong>Dados Reais</strong>
-              <span>Relatórios e KPIs para tomada de decisão</span>
+              <strong data-i18n="stat2_title">Dados Reais</strong>
+              <span data-i18n="stat2_desc">Relatórios e KPIs para tomada de decisão</span>
             </div>
             <div class="bpg-stat-item">
-              <strong>Serra Gaúcha</strong>
-              <span>Atendimento presencial e consultoria remota</span>
+              <strong data-i18n="stat3_title">Serra Gaúcha</strong>
+              <span data-i18n="stat3_desc">Atendimento presencial e consultoria remota</span>
             </div>
             <div class="bpg-stat-item">
-              <strong>Sob Medida</strong>
-              <span>Projetos escaláveis para o porte da sua operação</span>
+              <strong data-i18n="stat4_title">Sob Medida</strong>
+              <span data-i18n="stat4_desc">Projetos escaláveis para o porte da sua operação</span>
             </div>
           </div>
         </div>
@@ -531,13 +586,13 @@
     <section id="contato" class="bpg-section" style="padding-top: 0;">
       <div class="bpg-container">
         <div class="bpg-contact">
-          <h2>Pronto para elevar o nível da sua operação?</h2>
-          <p>Envie uma mensagem direta e vamos desenhar a melhor solução de tecnologia, audiovisual ou gestão de manutenção para a sua empresa.</p>
-          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BPGPlanTech%20e%20gostaria%20de%20conversar." target="_blank" class="bpg-btn-primary">Chamar no WhatsApp Agora</a>
+          <h2 data-i18n="contact_title">Pronto para elevar o nível da sua operação?</h2>
+          <p data-i18n="contact_desc">Envie uma mensagem direta e vamos desenhar a melhor solução de tecnologia, audiovisual ou gestão de manutenção para a sua empresa.</p>
+          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BPGPlanTech%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="bpg-btn-primary" data-i18n="contact_cta" data-i18n-wa="wa_msg_contact">Chamar no WhatsApp Agora</a>
           <div class="bpg-contact-info">
             <span>📱 +55 (54) 9 9281-0532</span>
             <span>✉️ bpgplantech@gmail.com</span>
-            <span>📍 Gramado e Canela - RS</span>
+            <span data-i18n="contact_location">📍 Gramado e Canela - RS</span>
           </div>
         </div>
       </div>
@@ -546,14 +601,248 @@
     <!-- RODAPÉ -->
     <footer class="bpg-footer">
       <div class="bpg-container">
-        <p>© 2026 BPGPlanTech — Planejamento, Tecnologia, Audiovisual e Gestão de Manutenção. Todos os direitos reservados.</p>
+        <p data-i18n="footer_copy">© 2026 BPGPlanTech — Planejamento, Tecnologia, Audiovisual e Gestão de Manutenção. Todos os direitos reservados.</p>
       </div>
     </footer>
 
     <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20BPGPlanTech." target="_blank" class="bpg-whats-float">
+    <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20BPGPlanTech." target="_blank" rel="noopener noreferrer" class="bpg-whats-float" data-i18n="float_whats" data-i18n-wa="wa_msg_float">
       WhatsApp
     </a>
   </div>
+
+  <script>
+    (function () {
+      const PHONE = "5554992810532";
+      const LANG_HTML = { pt: "pt-BR", en: "en", es: "es" };
+
+      const translations = {
+        pt: {
+          meta_title: "BPGPlanTech — Tecnologia, Audiovisual e Gestão de Manutenção",
+          meta_desc: "Projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros. Gramado e Canela - RS.",
+          nav_solutions: "Soluções",
+          nav_about: "Sobre",
+          nav_contact: "Contato",
+          nav_whatsapp: "Falar no WhatsApp",
+          wa_msg_nav: "Olá! Gostaria de solicitar um orçamento com a BPGPlanTech.",
+          wa_msg_hero: "Olá! Quero conversar sobre um projeto para minha empresa.",
+          wa_msg_contact: "Olá! Vim pelo site da BPGPlanTech e gostaria de conversar.",
+          wa_msg_float: "Olá! Gostaria de mais informações sobre a BPGPlanTech.",
+          hero_badge: "Tecnologia • Audiovisual • Gestão de Manutenção",
+          hero_title: "Planejamento técnico e <span>tecnologia</span> para operações de alta performance.",
+          hero_desc: "Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.",
+          hero_cta_primary: "Solicitar Proposta",
+          hero_cta_secondary: "Conhecer Soluções",
+          services_title: "Nossos Pilares de Atuação",
+          services_subtitle: "Soluções sob medida que unem visão técnica de campo, organização de processos e foco em resultado.",
+          p1_title: "Projetos de Tecnologia (TI)",
+          p1_desc: "Estruturação e consultoria tecnológica para garantir estabilidade, segurança e continuidade na operação da sua empresa.",
+          p1_li1: "Infraestrutura de redes e servidores",
+          p1_li2: "Consultoria e suporte técnico especializado",
+          p1_li3: "Otimização de sistemas e PDVs",
+          p1_li4: "Padronização de ativos de TI",
+          p2_title: "Audiovisual (Projeção & Som)",
+          p2_desc: "Implantação e configuração de ambientes imersivos com áudio, vídeo e automação de alto padrão.",
+          p2_li1: "Sistemas de projeção e telões",
+          p2_li2: "Sonorização ambiente e profissional",
+          p2_li3: "Automação de cenários e controle",
+          p2_li4: "Manutenção preventiva de equipamentos AV",
+          p3_title: "Gestão de Manutenção",
+          p3_desc: "Transforme a manutenção corretiva em controle total com fluxos organizados no Trello e indicadores gerenciais.",
+          p3_li1: "Implantação de quadros e rotinas no Trello",
+          p3_li2: "Relatórios mensais com KPIs claros",
+          p3_li3: "Controle de preventivas e ordens de serviço",
+          p3_li4: "Gestão de escalas e padronização técnica",
+          about_title: "Da estratégia ao campo: execução sem ruído.",
+          about_p1: "A <strong>BPGPlanTech</strong> nasceu com o propósito de eliminar o improviso na gestão técnica das empresas. Combinamos experiência prática em operações complexas com ferramentas modernas de planejamento e dados.",
+          about_p2: "Atendemos empresas que precisam de parceiros confiáveis para projetar, implementar e manter sua infraestrutura rodando sem paradas inesperadas.",
+          stat1_title: "3 Pilares",
+          stat1_desc: "TI, Audiovisual e Manutenção integrados",
+          stat2_title: "Dados Reais",
+          stat2_desc: "Relatórios e KPIs para tomada de decisão",
+          stat3_title: "Serra Gaúcha",
+          stat3_desc: "Atendimento presencial e consultoria remota",
+          stat4_title: "Sob Medida",
+          stat4_desc: "Projetos escaláveis para o porte da sua operação",
+          contact_title: "Pronto para elevar o nível da sua operação?",
+          contact_desc: "Envie uma mensagem direta e vamos desenhar a melhor solução de tecnologia, audiovisual ou gestão de manutenção para a sua empresa.",
+          contact_cta: "Chamar no WhatsApp Agora",
+          contact_location: "📍 Gramado e Canela - RS",
+          footer_copy: "© 2026 BPGPlanTech — Planejamento, Tecnologia, Audiovisual e Gestão de Manutenção. Todos os direitos reservados.",
+          float_whats: "WhatsApp"
+        },
+        en: {
+          meta_title: "BPGPlanTech — Technology, Audiovisual & Maintenance Management",
+          meta_desc: "IT projects, professional audiovisual systems, and strategic maintenance management with clear reporting. Gramado & Canela - RS, Brazil.",
+          nav_solutions: "Solutions",
+          nav_about: "About",
+          nav_contact: "Contact",
+          nav_whatsapp: "Chat on WhatsApp",
+          wa_msg_nav: "Hello! I would like to request a quote from BPGPlanTech.",
+          wa_msg_hero: "Hello! I would like to discuss a project for my company.",
+          wa_msg_contact: "Hello! I visited the BPGPlanTech website and would like to talk.",
+          wa_msg_float: "Hello! I would like more information about BPGPlanTech.",
+          hero_badge: "Technology • Audiovisual • Maintenance Management",
+          hero_title: "Technical planning and <span>technology</span> for high-performance operations.",
+          hero_desc: "We integrate IT projects, professional audiovisual systems, and strategic maintenance management with clear reports to bring predictability and control to your business.",
+          hero_cta_primary: "Request a Proposal",
+          hero_cta_secondary: "Explore Solutions",
+          services_title: "Our Core Pillars",
+          services_subtitle: "Tailored solutions combining hands-on field expertise, structured processes, and a results-driven approach.",
+          p1_title: "Technology Projects (IT)",
+          p1_desc: "Technological structuring and consulting to ensure stability, security, and continuity for your company's operations.",
+          p1_li1: "Network and server infrastructure",
+          p1_li2: "Specialized technical consulting and support",
+          p1_li3: "Systems and POS optimization",
+          p1_li4: "IT asset standardization",
+          p2_title: "Audiovisual (Projection & Sound)",
+          p2_desc: "Deployment and configuration of immersive environments featuring high-standard audio, video, and automation.",
+          p2_li1: "Projection systems and large screens",
+          p2_li2: "Ambient and professional sound systems",
+          p2_li3: "Scene automation and control",
+          p2_li4: "Preventive maintenance for AV equipment",
+          p3_title: "Maintenance Management",
+          p3_desc: "Turn reactive maintenance into full control with organized Trello workflows and management indicators.",
+          p3_li1: "Trello board and routine implementation",
+          p3_li2: "Monthly reports with clear KPIs",
+          p3_li3: "Preventive scheduling and work orders",
+          p3_li4: "Shift scheduling and technical standardization",
+          about_title: "From strategy to the field: seamless execution.",
+          about_p1: "<strong>BPGPlanTech</strong> was created to reduce improvisation in technical operations management. We combine hands-on experience in complex environments with modern planning and data tools.",
+          about_p2: "We support businesses seeking reliable partners to design, implement, and keep their infrastructure running without unexpected downtime.",
+          stat1_title: "3 Pillars",
+          stat1_desc: "Integrated IT, Audiovisual, and Maintenance",
+          stat2_title: "Real Data",
+          stat2_desc: "Reports and KPIs for decision-making",
+          stat3_title: "Serra Gaúcha",
+          stat3_desc: "On-site service and remote consulting",
+          stat4_title: "Tailored",
+          stat4_desc: "Scalable projects sized for your operation",
+          contact_title: "Ready to elevate your operation?",
+          contact_desc: "Send us a direct message and let's design the best technology, audiovisual, or maintenance management solution for your business.",
+          contact_cta: "Message on WhatsApp Now",
+          contact_location: "📍 Gramado & Canela - RS, Brazil",
+          footer_copy: "© 2026 BPGPlanTech — Planning, Technology, Audiovisual & Maintenance Management. All rights reserved.",
+          float_whats: "WhatsApp"
+        },
+        es: {
+          meta_title: "BPGPlanTech — Tecnología, Audiovisual y Gestión de Mantenimiento",
+          meta_desc: "Proyectos de TI, sistemas audiovisuales profesionales y gestión estratégica de mantenimiento con informes claros. Gramado y Canela - RS, Brasil.",
+          nav_solutions: "Soluciones",
+          nav_about: "Nosotros",
+          nav_contact: "Contacto",
+          nav_whatsapp: "Hablar por WhatsApp",
+          wa_msg_nav: "¡Hola! Me gustaría solicitar un presupuesto con BPGPlanTech.",
+          wa_msg_hero: "¡Hola! Quiero conversar sobre un proyecto para mi empresa.",
+          wa_msg_contact: "¡Hola! Visité el sitio web de BPGPlanTech y me gustaría conversar.",
+          wa_msg_float: "¡Hola! Me gustaría recibir más información sobre BPGPlanTech.",
+          hero_badge: "Tecnología • Audiovisual • Gestión de Mantenimiento",
+          hero_title: "Planificación técnica y <span>tecnología</span> para operaciones de alto rendimiento.",
+          hero_desc: "Integramos proyectos de TI, sistemas audiovisuales profesionales y gestión estratégica de mantenimiento con informes claros para dar previsibilidad y control a tu negocio.",
+          hero_cta_primary: "Solicitar Propuesta",
+          hero_cta_secondary: "Conocer Soluciones",
+          services_title: "Nuestros Pilares de Actuación",
+          services_subtitle: "Soluciones a medida que unen visión técnica de campo, organización de procesos y enfoque en resultados.",
+          p1_title: "Proyectos de Tecnología (TI)",
+          p1_desc: "Estructuración y consultoría tecnológica para garantizar estabilidad, seguridad y continuidad en la operación de tu empresa.",
+          p1_li1: "Infraestructura de redes y servidores",
+          p1_li2: "Consultoría y soporte técnico especializado",
+          p1_li3: "Optimización de sistemas y puntos de venta (POS)",
+          p1_li4: "Estandarización de activos de TI",
+          p2_title: "Audiovisual (Proyección y Sonido)",
+          p2_desc: "Implementación y configuración de ambientes inmersivos con audio, video y automatización de alto estándar.",
+          p2_li1: "Sistemas de proyección y pantallas gigantes",
+          p2_li2: "Sonorización ambiental y profesional",
+          p2_li3: "Automatización de escenarios y control",
+          p2_li4: "Mantenimiento preventivo de equipos AV",
+          p3_title: "Gestión de Mantenimiento",
+          p3_desc: "Transforma el mantenimiento correctivo en control total con flujos organizados en Trello e indicadores de gestión.",
+          p3_li1: "Implementación de tableros y rutinas en Trello",
+          p3_li2: "Informes mensuales con KPIs claros",
+          p3_li3: "Control de preventivos y órdenes de trabajo",
+          p3_li4: "Gestión de turnos y estandarización técnica",
+          about_title: "De la estrategia al campo: ejecución sin fricción.",
+          about_p1: "<strong>BPGPlanTech</strong> nació con el propósito de reducir la improvisación en la gestión técnica de las empresas. Combinamos experiencia práctica en operaciones complejas con herramientas modernas de planificación y datos.",
+          about_p2: "Atendemos a empresas que necesitan socios confiables para diseñar, implementar y mantener su infraestructura funcionando sin paradas inesperadas.",
+          stat1_title: "3 Pilares",
+          stat1_desc: "TI, Audiovisual y Mantenimiento integrados",
+          stat2_title: "Datos Reales",
+          stat2_desc: "Informes y KPIs para la toma de decisiones",
+          stat3_title: "Serra Gaúcha",
+          stat3_desc: "Atención presencial y consultoría remota",
+          stat4_title: "A Medida",
+          stat4_desc: "Proyectos escalables según tu operación",
+          contact_title: "¿Listo para elevar el nivel de tu operación?",
+          contact_desc: "Envíanos un mensaje directo y diseñemos la mejor solución de tecnología, audiovisual o gestión de mantenimiento para tu empresa.",
+          contact_cta: "Escribir por WhatsApp Ahora",
+          contact_location: "📍 Gramado y Canela - RS, Brasil",
+          footer_copy: "© 2026 BPGPlanTech — Planificación, Tecnología, Audiovisual y Gestión de Mantenimiento. Todos los derechos reservados.",
+          float_whats: "WhatsApp"
+        }
+      };
+
+      function setLanguage(lang) {
+        if (!translations[lang]) lang = "pt";
+        const dict = translations[lang];
+
+        document.documentElement.lang = LANG_HTML[lang];
+        document.title = dict.meta_title;
+
+        const metaDesc = document.getElementById("bpg-meta-desc");
+        if (metaDesc) metaDesc.setAttribute("content", dict.meta_desc);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-wa]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-wa");
+          if (dict[key] !== undefined) {
+            el.setAttribute("href", `https://wa.me/${PHONE}?text=${encodeURIComponent(dict[key])}`);
+          }
+        });
+
+        document.querySelectorAll(".bpg-lang-btn").forEach((btn) => {
+          const isActive = btn.getAttribute("data-lang") === lang;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        try {
+          localStorage.setItem("bpg_lang", lang);
+        } catch (e) {}
+      }
+
+      function getInitialLanguage() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get("lang");
+          if (urlLang && translations[urlLang.toLowerCase()]) {
+            return urlLang.toLowerCase();
+          }
+          const saved = localStorage.getItem("bpg_lang");
+          if (saved && translations[saved]) return saved;
+        } catch (e) {}
+
+        const browser = (navigator.language || navigator.userLanguage || "pt").toLowerCase();
+        if (browser.startsWith("en")) return "en";
+        if (browser.startsWith("es")) return "es";
+        return "pt";
+      }
+
+      document.querySelectorAll(".bpg-lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      setLanguage(getInitialLanguage());
+    })();
+  </script>
 </body>
 </html>
