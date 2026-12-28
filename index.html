@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPGPlanTech — Tecnologia, Audiovisual e Gestão de Manutenção</title>
+  <meta name="description" content="Projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros. Gramado e Canela - RS.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B1120;
+    }
+
+    #bpg-site {
+      --bpg-bg-dark: #0B1120;
+      --bpg-bg-card: #131C31;
+      --bpg-royal: #1D4ED8;
+      --bpg-coral: #F97316;
+      --bpg-coral-light: #FB923C;
+      --bpg-teal: #2DD4BF;
+      --bpg-text: #FFFFFF;
+      --bpg-muted: #CBD5E1;
+      --bpg-border: rgba(255, 255, 255, 0.12);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bpg-bg-dark);
+      color: var(--bpg-text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    #bpg-site *,
+    #bpg-site *::before,
+    #bpg-site *::after {
+      box-sizing: border-box;
+    }
+
+    #bpg-site .bpg-container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* CABEÇALHO E NAVEGAÇÃO */
+    #bpg-site .bpg-header {
+      background-color: #0B1120;
+      border-bottom: 1px solid var(--bpg-border);
+      width: 100%;
+    }
+
+    #bpg-site .bpg-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    #bpg-site .bpg-logo-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    #bpg-site .bpg-logo-img {
+      height: 76px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      mix-blend-mode: lighten;
+    }
+
+    #bpg-site .bpg-nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #bpg-site .bpg-nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    #bpg-site .bpg-nav-links a:hover {
+      color: var(--bpg-teal);
+    }
+
+    #bpg-site .bpg-btn-nav {
+      background-color: var(--bpg-coral);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-block;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    #bpg-site .bpg-btn-nav:hover {
+      color: #FFFFFF;
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* HERO / BANNER PRINCIPAL */
+    #bpg-site .bpg-hero {
+      padding: 88px 0 96px;
+      background: linear-gradient(135deg, rgba(7, 11, 22, 0.92) 0%, rgba(11, 17, 32, 0.80) 55%, rgba(29, 78, 216, 0.45) 100%),
+                  url('https://dev-bpg-plan-tech.pantheonsite.io/wp-content/uploads/2026/12/2026-12-27-Banner-Site-e-LinkedIn-16x9-BPGPlanTech.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--bpg-border);
+      text-align: left;
+    }
+
+    #bpg-site .bpg-badge {
+      display: inline-block;
+      background-color: rgba(15, 23, 42, 0.82);
+      color: #5EEAD4;
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0 0 20px 0;
+    }
+
+    #bpg-site .bpg-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 0 20px 0;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    #bpg-site .bpg-hero h1 span {
+      color: var(--bpg-coral-light);
+    }
+
+    #bpg-site .bpg-hero p {
+      font-size: 1.15rem;
+      color: #F1F5F9;
+      max-width: 650px;
+      margin: 0 0 36px 0;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    #bpg-site .bpg-cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    #bpg-site .bpg-btn-primary {
+      background-color: var(--bpg-coral);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    #bpg-site .bpg-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(249, 115, 22, 0.35);
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-btn-secondary {
+      background-color: rgba(15, 23, 42, 0.6);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      white-space: nowrap;
+      transition: background-color 0.2s;
+      display: inline-block;
+    }
+
+    #bpg-site .bpg-btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* SEÇÕES GERAIS */
+    #bpg-site .bpg-section {
+      padding: 80px 0;
+    }
+
+    #bpg-site .bpg-section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    #bpg-site .bpg-section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-section-header p {
+      color: var(--bpg-muted);
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    /* PILARES / SERVIÇOS */
+    #bpg-site .bpg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    #bpg-site .bpg-card {
+      background-color: var(--bpg-bg-card);
+      border: 1px solid var(--bpg-border);
+      border-radius: 12px;
+      padding: 32px 26px;
+      transition: transform 0.25s, border-color 0.25s;
+      text-align: left;
+    }
+
+    #bpg-site .bpg-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    #bpg-site .bpg-card-accent-blue { border-top: 4px solid var(--bpg-royal); }
+    #bpg-site .bpg-card-accent-coral { border-top: 4px solid var(--bpg-coral); }
+    #bpg-site .bpg-card-accent-teal { border-top: 4px solid var(--bpg-teal); }
+
+    #bpg-site .bpg-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-card p {
+      color: var(--bpg-muted);
+      font-size: 0.96rem;
+      margin: 0 0 18px;
+    }
+
+    #bpg-site .bpg-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #bpg-site .bpg-card ul li {
+      color: #F1F5F9;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    #bpg-site .bpg-card ul li::before {
+      content: "▸";
+      color: var(--bpg-teal);
+      position: absolute;
+      left: 0;
+    }
+
+    /* SOBRE / METODOLOGIA */
+    #bpg-site .bpg-about-box {
+      background-color: var(--bpg-bg-card);
+      border: 1px solid var(--bpg-border);
+      border-radius: 16px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      text-align: left;
+    }
+
+    #bpg-site .bpg-about-box h2 {
+      font-size: 2rem;
+      margin: 0 0 16px;
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-about-box p {
+      color: var(--bpg-muted);
+      margin: 0 0 16px;
+    }
+
+    #bpg-site .bpg-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    #bpg-site .bpg-stat-item {
+      background-color: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--bpg-border);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    #bpg-site .bpg-stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--bpg-coral-light);
+      margin-bottom: 4px;
+    }
+
+    #bpg-site .bpg-stat-item span {
+      font-size: 0.88rem;
+      color: var(--bpg-muted);
+    }
+
+    /* CONTATO */
+    #bpg-site .bpg-contact {
+      background: linear-gradient(135deg, var(--bpg-royal), #0F172A);
+      border-radius: 16px;
+      padding: 56px 40px;
+      text-align: center;
+    }
+
+    #bpg-site .bpg-contact h2 {
+      font-size: 2.1rem;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+
+    #bpg-site .bpg-contact p {
+      color: #F1F5F9;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    #bpg-site .bpg-contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    /* RODAPÉ */
+    #bpg-site .bpg-footer {
+      border-top: 1px solid var(--bpg-border);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    #bpg-site .bpg-footer p {
+      color: var(--bpg-muted);
+      margin: 0;
+    }
+
+    /* BOTÃO FLUTUANTE WHATSAPP */
+    #bpg-site .bpg-whats-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #25D366;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      z-index: 9999;
+      transition: transform 0.2s;
+      white-space: nowrap;
+    }
+
+    #bpg-site .bpg-whats-float:hover {
+      transform: scale(1.05);
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 900px) {
+      #bpg-site .bpg-grid-3 { grid-template-columns: 1fr; }
+      #bpg-site .bpg-about-box { grid-template-columns: 1fr; padding: 32px 24px; }
+      #bpg-site .bpg-hero h1 { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 680px) {
+      #bpg-site .bpg-nav-links a:not(.bpg-btn-nav) { display: none; }
+      #bpg-site .bpg-logo-img { height: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="bpg-site">
+    <!-- CABEÇALHO -->
+    <header class="bpg-header">
+      <div class="bpg-container">
+        <nav class="bpg-nav">
+          <a href="#bpg-site" class="bpg-logo-wrap">
+            <img src="https://dev-bpg-plan-tech.pantheonsite.io/wp-content/uploads/2026/12/2026-12-27-Logo-BPGPlanTech-Fundo-Escuro.jpg" alt="Logo BPGPlanTech" class="bpg-logo-img">
+          </a>
+          <div class="bpg-nav-links">
+            <a href="#servicos">Soluções</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+            <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20com%20a%20BPGPlanTech." target="_blank" class="bpg-btn-nav">Falar no WhatsApp</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="bpg-hero">
+      <div class="bpg-container">
+        <span class="bpg-badge">Tecnologia • Audiovisual • Gestão de Manutenção</span>
+        <h1>Planejamento técnico e <span>tecnologia</span> para operações de alta performance.</h1>
+        <p>Integramos projetos de TI, sistemas audiovisuais profissionais e gestão estratégica de manutenção com relatórios claros para dar previsibilidade e controle ao seu negócio.</p>
+        <div class="bpg-cta-group">
+          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20projeto%20para%20minha%20empresa." target="_blank" class="bpg-btn-primary">Solicitar Proposta</a>
+          <a href="#servicos" class="bpg-btn-secondary">Conhecer Soluções</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS / 3 PILARES -->
+    <section id="servicos" class="bpg-section">
+      <div class="bpg-container">
+        <div class="bpg-section-header">
+          <h2>Nossos Pilares de Atuação</h2>
+          <p>Soluções sob medida que unem visão técnica de campo, organização de processos e foco em resultado.</p>
+        </div>
+
+        <div class="bpg-grid-3">
+          <div class="bpg-card bpg-card-accent-blue">
+            <h3>Projetos de Tecnologia (TI)</h3>
+            <p>Estruturação e consultoria tecnológica para garantir estabilidade, segurança e continuidade na operação da sua empresa.</p>
+            <ul>
+              <li>Infraestrutura de redes e servidores</li>
+              <li>Consultoria e suporte técnico especializado</li>
+              <li>Otimização de sistemas e PDVs</li>
+              <li>Padronização de ativos de TI</li>
+            </ul>
+          </div>
+
+          <div class="bpg-card bpg-card-accent-coral">
+            <h3>Audiovisual (Projeção &amp; Som)</h3>
+            <p>Implantação e configuração de ambientes imersivos com áudio, vídeo e automação de alto padrão.</p>
+            <ul>
+              <li>Sistemas de projeção e telões</li>
+              <li>Sonorização ambiente e profissional</li>
+              <li>Automação de cenários e controle</li>
+              <li>Manutenção preventiva de equipamentos AV</li>
+            </ul>
+          </div>
+
+          <div class="bpg-card bpg-card-accent-teal">
+            <h3>Gestão de Manutenção</h3>
+            <p>Transforme a manutenção corretiva em controle total com fluxos organizados no Trello e indicadores gerenciais.</p>
+            <ul>
+              <li>Implantação de quadros e rotinas no Trello</li>
+              <li>Relatórios mensais com KPIs claros</li>
+              <li>Controle de preventivas e ordens de serviço</li>
+              <li>Gestão de escalas e padronização técnica</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="bpg-section" style="padding-top: 0;">
+      <div class="bpg-container">
+        <div class="bpg-about-box">
+          <div>
+            <h2>Da estratégia ao campo: execução sem ruído.</h2>
+            <p>A <strong>BPGPlanTech</strong> nasceu com o propósito de eliminar o improviso na gestão técnica das empresas. Combinamos experiência prática em operações complexas com ferramentas modernas de planejamento e dados.</p>
+            <p>Atendemos empresas que precisam de parceiros confiáveis para projetar, implementar e manter sua infraestrutura rodando sem paradas inesperadas.</p>
+          </div>
+          <div class="bpg-stats">
+            <div class="bpg-stat-item">
+              <strong>3 Pilares</strong>
+              <span>TI, Audiovisual e Manutenção integrados</span>
+            </div>
+            <div class="bpg-stat-item">
+              <strong>Dados Reais</strong>
+              <span>Relatórios e KPIs para tomada de decisão</span>
+            </div>
+            <div class="bpg-stat-item">
+              <strong>Serra Gaúcha</strong>
+              <span>Atendimento presencial e consultoria remota</span>
+            </div>
+            <div class="bpg-stat-item">
+              <strong>Sob Medida</strong>
+              <span>Projetos escaláveis para o porte da sua operação</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="bpg-section" style="padding-top: 0;">
+      <div class="bpg-container">
+        <div class="bpg-contact">
+          <h2>Pronto para elevar o nível da sua operação?</h2>
+          <p>Envie uma mensagem direta e vamos desenhar a melhor solução de tecnologia, audiovisual ou gestão de manutenção para a sua empresa.</p>
+          <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BPGPlanTech%20e%20gostaria%20de%20conversar." target="_blank" class="bpg-btn-primary">Chamar no WhatsApp Agora</a>
+          <div class="bpg-contact-info">
+            <span>📱 +55 (54) 9 9281-0532</span>
+            <span>✉️ bpgplantech@gmail.com</span>
+            <span>📍 Gramado e Canela - RS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bpg-footer">
+      <div class="bpg-container">
+        <p>© 2026 BPGPlanTech — Planejamento, Tecnologia, Audiovisual e Gestão de Manutenção. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5554992810532?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20BPGPlanTech." target="_blank" class="bpg-whats-float">
+      WhatsApp
+    </a>
+  </div>
+</body>
+</html>
