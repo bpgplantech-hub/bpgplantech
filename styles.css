@@ -74,8 +74,6 @@ body {
   object-fit: contain;
   display: block;
   border-radius: 8px;
-  background-color: #FFFFFF;
-  padding: 6px;
 }
 
 #bpg-site .bpg-nav-actions {
