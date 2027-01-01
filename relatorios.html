@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Chamados — Relatórios do Trello | BPGPlanTech</title>
+  <meta name="description" content="Transforme seu quadro do Trello em relatórios, gráficos e KPIs diretamente no navegador. Solução de relatórios BPGPlanTech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./relatorios.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="./relatorios.js" defer></script>
+</head>
+<body>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden />
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-logo-link" title="Voltar ao site BPGPlanTech" aria-label="Voltar ao site BPGPlanTech">
+          <img src="logo-site.png" alt="BPGPlanTech" class="brand-logo-img" />
+        </a>
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <rect x="7" y="7" width="4" height="10" rx="1"></rect>
+            <rect x="13" y="7" width="4" height="6" rx="1"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Dashboard de Chamados</h1>
+          <p id="boardMeta" class="board-meta">BPGPlanTech • Análise interativa de quadros exportados do Trello</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-back-site" title="Voltar ao site" aria-label="Voltar ao site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Voltar ao site</span>
+        </a>
+
+        <button id="btnNewUpload" class="btn btn-secondary requires-data hidden" type="button" title="Importar outro JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span>Trocar JSON</span>
+        </button>
+
+        <button id="btnConfigStatus" class="btn btn-secondary requires-data hidden" type="button" title="Mapear listas para status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Configurar Status</span>
+        </button>
+
+        <button id="btnExportCsv" class="btn btn-secondary requires-data hidden" type="button" title="Exportar tabela filtrada em CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Exportar CSV</span>
+        </button>
+
+        <button id="btnPrint" class="btn btn-primary requires-data hidden" type="button" title="Imprimir ou salvar em PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span>Imprimir / PDF</span>
+        </button>
+
+        <button id="btnThemeToggle" class="btn btn-icon" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TELA INICIAL / UPLOAD -->
+    <section id="uploadView" class="upload-view">
+      <div class="upload-hero">
+        <h2>Transforme seu quadro do Trello em relatórios em segundos</h2>
+        <p>
+          Todo o processamento acontece diretamente no seu navegador. Nenhum dado é enviado para servidores externos.
+        </p>
+      </div>
+
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Área para soltar arquivo JSON do Trello">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 12 15 15"></polyline>
+          </svg>
+        </div>
+        <h3>Arraste seu arquivo <code>.json</code> exportado do Trello aqui</h3>
+        <p class="drop-hint">ou escolha uma das opções abaixo</p>
+
+        <div class="upload-buttons">
+          <button id="btnSelectFile" class="btn btn-primary" type="button">Selecionar arquivo JSON</button>
+          <button id="btnLoadSample" class="btn btn-secondary" type="button">Testar com dados de exemplo</button>
+        </div>
+
+        <div id="uploadError" class="alert-error hidden" role="alert"></div>
+      </div>
+
+      <div class="how-to-card">
+        <h3>Como exportar o JSON no Trello</h3>
+        <ol>
+          <li>Abra o quadro de chamados no Trello.</li>
+          <li>Clique no menu <strong>⋯ (Mostrar menu)</strong> no canto superior direito.</li>
+          <li>Acesse <strong>Imprimir, exportar e compartilhar → Exportar como JSON</strong>.</li>
+          <li>Salve o arquivo <code>.json</code> e arraste-o para a área acima.</li>
+        </ol>
+      </div>
+
+      <div class="cta-consultoria card">
+        <div>
+          <h3>Quer implantar esse fluxo de gestão na sua empresa?</h3>
+          <p class="card-subtitle">A BPGPlanTech estrutura quadros no Trello, rotinas de manutenção preventiva e relatórios executivos sob medida para sua equipe.</p>
+        </div>
+        <div class="cta-consultoria-actions">
+          <a href="index.html#agendamento" class="btn btn-primary">Agendar conversa técnica</a>
+          <a href="index.html" class="btn btn-secondary">← Voltar ao site</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="dashboard-view hidden">
+      <!-- BARRA DE FILTROS -->
+      <div class="card filters-card">
+        <div class="filters-top">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="filterSearch" type="search" placeholder="Buscar por título, descrição, responsável ou etiqueta..." />
+          </div>
+
+          <div class="period-pills" role="group" aria-label="Filtro rápido de período">
+            <button type="button" class="period-btn active" data-period="all">Tudo</button>
+            <button type="button" class="period-btn" data-period="30">30 dias</button>
+            <button type="button" class="period-btn" data-period="90">90 dias</button>
+            <button type="button" class="period-btn" data-period="180">6 meses</button>
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <label class="field">
+            <span>De</span>
+            <input id="filterStartDate" type="date" />
+          </label>
+          <label class="field">
+            <span>Até</span>
+            <input id="filterEndDate" type="date" />
+          </label>
+          <label class="field">
+            <span>Status / Lista</span>
+            <select id="filterList">
+              <option value="all">Todas as listas</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Responsável</span>
+            <select id="filterMember">
+              <option value="all">Todos os responsáveis</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Etiqueta</span>
+            <select id="filterLabel">
+              <option value="all">Todas as etiquetas</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filters-bottom">
+          <label class="checkbox-label">
+            <input id="filterIncludeArchived" type="checkbox" />
+            <span>Incluir cartões arquivados</span>
+          </label>
+
+          <div class="filters-meta">
+            <span id="filterSummary" class="filter-summary">Exibindo 0 de 0 chamados</span>
+            <button id="btnClearFilters" class="btn btn-ghost" type="button">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <article class="card kpi-card accent-blue">
+          <div class="kpi-header">
+            <span class="kpi-label">Total de Chamados</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="17" y2="13"></line><line x1="7" y1="17" x2="13" y2="17"></line></svg>
+            </span>
+          </div>
+          <strong id="kpiTotal" class="kpi-value">0</strong>
+          <span id="kpiTotalSub" class="kpi-sub">—</span>
+        </article>
+
+        <article class="card kpi-card accent-emerald">
+          <div class="kpi-header">
+            <span class="kpi-label">Concluídos</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </span>
+          </div>
+          <strong id="kpiDone" class="kpi-value">0</strong>
+          <span id="kpiDoneSub" class="kpi-sub">—</span>
+        </article>
+
+        <article class="card kpi-card accent-amber">
+          <div class="kpi-header">
+            <span class="kpi-label">Em Andamento / Abertos</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+          </div>
+          <strong id="kpiActive" class="kpi-value">0</strong>
+          <span id="kpiActiveSub" class="kpi-sub">—</span>
+        </article>
+
+        <article class="card kpi-card accent-rose">
+          <div class="kpi-header">
+            <span class="kpi-label">Atrasados</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </span>
+          </div>
+          <strong id="kpiOverdue" class="kpi-value">0</strong>
+          <span id="kpiOverdueSub" class="kpi-sub">—</span>
+        </article>
+
+        <article class="card kpi-card accent-violet">
+          <div class="kpi-header">
+            <span class="kpi-label">Tempo Médio de Resolução</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </span>
+          </div>
+          <strong id="kpiLeadTime" class="kpi-value">—</strong>
+          <span id="kpiLeadTimeSub" class="kpi-sub">—</span>
+        </article>
+
+        <article class="card kpi-card accent-teal">
+          <div class="kpi-header">
+            <span class="kpi-label">Taxa de Checklists</span>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </span>
+          </div>
+          <strong id="kpiChecklist" class="kpi-value">—</strong>
+          <span id="kpiChecklistSub" class="kpi-sub">—</span>
+        </article>
+      </div>
+
+      <!-- GRÁFICOS -->
+      <div class="charts-grid">
+        <article class="card chart-card span-2">
+          <div class="card-head">
+            <div>
+              <h3>Evolução Mensal</h3>
+              <p class="card-subtitle">Chamados abertos vs. concluídos e saldo acumulado no período</p>
+            </div>
+            <span id="leadTimeNote" class="badge badge-neutral">Baseado em datas do Trello</span>
+          </div>
+          <div class="chart-wrapper chart-tall">
+            <canvas id="chartMonthly"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Chamados por Responsável</h3>
+              <p class="card-subtitle">Cartões com múltiplos membros são contabilizados para cada um</p>
+            </div>
+          </div>
+          <div class="chart-scroll">
+            <div id="chartMembersBox" class="chart-wrapper">
+              <canvas id="chartMembers"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Distribuição por Status (Listas)</h3>
+              <p class="card-subtitle">Volume atual dos chamados filtrados por coluna</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chartStatus"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Chamados por Etiqueta</h3>
+              <p class="card-subtitle">Categorias, setores ou prioridades atribuídas aos cartões</p>
+            </div>
+          </div>
+          <div class="chart-scroll">
+            <div id="chartLabelsBox" class="chart-wrapper">
+              <canvas id="chartLabels"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h3>Situação de Prazos</h3>
+              <p class="card-subtitle">Cumprimento das datas de entrega definidas nos cartões</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="chartSla"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- TABELA DETALHADA -->
+      <article class="card table-card">
+        <div class="card-head table-head">
+          <div>
+            <h3>Chamados Detalhados <span id="tableCountBadge" class="badge badge-neutral">0</span></h3>
+            <p class="card-subtitle">Clique em qualquer linha para abrir descrição, checklists e histórico de movimentações</p>
+          </div>
+          <div class="table-controls">
+            <label class="inline-field">
+              <span>Por página:</span>
+              <select id="pageSizeSelect">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="ticketsTable">
+            <thead>
+              <tr>
+                <th data-sort="name" class="sortable">Chamado <span class="sort-indicator"></span></th>
+                <th data-sort="listName" class="sortable">Lista / Status <span class="sort-indicator"></span></th>
+                <th data-sort="membersText" class="sortable">Responsáveis <span class="sort-indicator"></span></th>
+                <th data-sort="labelsText" class="sortable">Etiquetas <span class="sort-indicator"></span></th>
+                <th data-sort="createdAt" class="sortable">Criado em <span class="sort-indicator"></span></th>
+                <th data-sort="dueDate" class="sortable">Prazo <span class="sort-indicator"></span></th>
+                <th data-sort="checklistPct" class="sortable">Checklist <span class="sort-indicator"></span></th>
+                <th data-sort="statusGroup" class="sortable">Situação <span class="sort-indicator"></span></th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody"></tbody>
+          </table>
+          <div id="tableEmpty" class="table-empty hidden">
+            Nenhum chamado corresponde aos filtros aplicados.
+          </div>
+        </div>
+
+        <div class="pagination">
+          <span id="paginationInfo" class="pagination-info">0 resultados</span>
+          <div class="pagination-buttons">
+            <button id="btnPrevPage" class="btn btn-secondary btn-sm" type="button">Anterior</button>
+            <span id="pageIndicator" class="page-indicator">1 / 1</span>
+            <button id="btnNextPage" class="btn btn-secondary btn-sm" type="button">Próxima</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- MODAL DE CONFIGURAÇÃO DE STATUS -->
+  <div id="statusModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h3 id="statusModalTitle">Configurar Status das Listas</h3>
+          <p class="card-subtitle">Defina o que cada coluna do Trello representa nas métricas e gráficos</p>
+        </div>
+        <button id="btnCloseStatusModal" class="btn btn-icon" type="button" aria-label="Fechar modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="statusMappingContainer" class="status-mapping-list"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnAutoDetectStatus" class="btn btn-ghost" type="button">Detectar automaticamente</button>
+        <div class="modal-footer-right">
+          <button id="btnCancelStatusModal" class="btn btn-secondary" type="button">Cancelar</button>
+          <button id="btnSaveStatusModal" class="btn btn-primary" type="button">Aplicar configuração</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE DETALHES DO CHAMADO -->
+  <div id="cardModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div id="cardModalStatusBadge"></div>
+          <h3 id="cardModalTitle">Detalhes do chamado</h3>
+        </div>
+        <button id="btnCloseCardModal" class="btn btn-icon" type="button" aria-label="Fechar detalhes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="cardModalBody" class="modal-body"></div>
+      <div id="cardModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
